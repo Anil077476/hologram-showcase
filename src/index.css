@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Neue';
+  src: local('Helvetica Neue'), local('Arial');
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  background: #05060a;
+  color: #e9edf5;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+#scroll-root {
+  position: relative;
+  width: 100%;
+}
+
+/* Fixed, full-viewport 3D canvas sitting behind the scrolling text */
+.canvas-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.canvas-fixed canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Tall scrolling content on top of the fixed canvas — this is what
+   actually creates scroll distance for ScrollTrigger to read. */
+.scroll-content {
+  position: relative;
+  z-index: 1;
+}
+
+.section-panel {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 0 8vw;
+  pointer-events: none;
+}
+
+.section-panel[data-align='center'] {
+  justify-content: center;
+  text-align: center;
+}
+.section-panel[data-align='left'] {
+  justify-content: flex-start;
+  text-align: left;
+}
+.section-panel[data-align='right'] {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.section-inner {
+  max-width: 34rem;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #7dd3ff;
+  margin-bottom: 0.75rem;
+  opacity: 0.85;
+}
+
+.section-title {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem 0;
+}
+
+.section-body {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #aeb7c9;
+  max-width: 28rem;
+}
+
+.cta-button {
+  pointer-events: auto;
+  margin-top: 1.5rem;
+  padding: 0.85rem 2rem;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 255, 0.4);
+  background: rgba(125, 211, 255, 0.08);
+  color: #e9edf5;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cta-button:hover {
+  background: rgba(125, 211, 255, 0.18);
+  transform: translateY(-2px);
+}
